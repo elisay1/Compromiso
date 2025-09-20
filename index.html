@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sayda & Eli - Nuestro Amor Eterno</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+    <!-- Fondo premium con efectos -->
+    <div class="premium-bg"></div>
+    <div class="hearts-background" id="heartsContainer"></div>
+
+    <!-- Contenedor principal -->
+    <div class="container">
+        <!-- Header con nombres de la pareja -->
+        <header class="header">
+            <div class="header-content animate-in">
+                <h1 class="couple-names">Sayda & Eli</h1>
+                <p class="subtitle">Nuestra Historia de Amor</p>
+                <p class="description">
+                    Desde que nuestros corazones se encontraron, cada día es una nueva página 
+                    en el libro más hermoso que hemos escrito juntos.
+                </p>
+            </div>
+        </header>
+
+        <!-- Contador de tiempo real -->
+        <section class="real-time-counter animate-in">
+            <h2 class="counter-title">Nuestro Tiempo Juntos</h2>
+            <div class="time-display">
+                <div class="time-item">
+                    <div class="time-number" id="years">0</div>
+                    <div class="time-label">Años</div>
+                </div>
+                <div class="time-item">
+                    <div class="time-number" id="months">0</div>
+                    <div class="time-label">Meses</div>
+                </div>
+                <div class="time-item">
+                    <div class="time-number" id="days">0</div>
+                    <div class="time-label">Días</div>
+                </div>
+                <div class="time-item">
+                    <div class="time-number" id="hours">0</div>
+                    <div class="time-label">Horas</div>
+                </div>
+                <div class="time-item">
+                    <div class="time-number" id="minutes">0</div>
+                    <div class="time-label">Minutos</div>
+                </div>
+                <div class="time-item">
+                    <div class="time-number" id="seconds">0</div>
+                    <div class="time-label">Segundos</div>
+                </div>
+            </div>
+            <p class="relationship-start">Desde el 12 de Marzo, 2021</p>
+        </section>
+
+        <!-- Notificación de aniversario -->
+        <div class="anniversary-notification" id="anniversaryNotification">
+            <div class="notification-content">
+                <i class="fas fa-heart notification-icon"></i>
+                <h3 id="anniversaryTitle">¡Feliz Aniversario!</h3>
+                <p id="anniversaryMessage">Hoy celebramos otro mes de amor puro</p>
+                <button class="notification-close" id="closeNotification">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mensaje especial del día -->
+        <section class="daily-message animate-in" id="dailyMessage">
+            <div class="message-content">
+                <i class="fas fa-quote-left quote-icon"></i>
+                <p class="message-text" id="messageText">
+                    Cada día contigo es un regalo que atesoro en mi corazón
+                </p>
+                <p class="message-signature">Con amor, para mi princesa Sayda</p>
+            </div>
+        </section>
+
+        <!-- Sección de cualidades -->
+        <section class="qualities-section">
+            <div class="quality-card animate-in">
+                <div class="quality-icon"><i class="fas fa-scissors"></i></div>
+                <h3>Tu Talento</h3>
+                <p>Como lady barber, transformas no solo el cabello, sino también la confianza de cada persona.</p>
+            </div>
+
+            <div class="quality-card animate-in" style="animation-delay: 0.2s">
+                <div class="quality-icon"><i class="fas fa-crown"></i></div>
+                <h3>Tu Elegancia</h3>
+                <p>La gracia con que te mueves por el mundo me deja sin aliento cada día.</p>
+            </div>
+
+            <div class="quality-card animate-in" style="animation-delay: 0.4s">
+                <div class="quality-icon"><i class="fas fa-heart"></i></div>
+                <h3>Tu Amor</h3>
+                <p>Esa calidez especial que solo tú posees y que ilumina incluso mis días más oscuros.</p>
+            </div>
+
+            <div class="quality-card animate-in" style="animation-delay: 0.6s">
+                <div class="quality-icon"><i class="fas fa-star"></i></div>
+                <h3>Tu Luz</h3>
+                <p>Eres la estrella que guía mi camino y la razón de cada uno de mis sueños.</p>
+            </div>
+
+            <div class="quality-card animate-in" style="animation-delay: 0.8s">
+                <div class="quality-icon"><i class="fas fa-magic"></i></div>
+                <h3>Tu Magia</h3>
+                <p>Esa manera única que tienes de hacer que todo sea mejor con solo estar presente.</p>
+            </div>
+
+            <div class="quality-card animate-in" style="animation-delay: 1s">
+                <div class="quality-icon"><i class="fas fa-gem"></i></div>
+                <h3>Tu Valor</h3>
+                <p>Eres el tesoro más preciado que la vida me ha dado, mi joya más brillante.</p>
+            </div>
+        </section>
+
+        <!-- Estadísticas de amor -->
+        <section class="love-stats animate-in">
+            <h2 class="stats-title">Estadísticas de Nuestro Amor</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number" id="totalDays">0</div>
+                    <div class="stat-label">Días Totales</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Sonrisas</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Besos</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Te Amos</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="monthsTotal">0</div>
+                    <div class="stat-label">Meses Completos</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">1</div>
+                    <div class="stat-label">Amor Verdadero</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Botón de sorpresa -->
+        <button class="surprise-btn" id="surpriseBtn">
+            <i class="fas fa-heart"></i> Mi Promesa Eterna
+        </button>
+
+        <!-- Galería de recuerdos -->
+        <section class="memories-section animate-in">
+            <h2 class="memories-title">Nuestros Momentos Especiales</h2>
+            <div class="memories-grid">
+                <div class="memory-card">
+                    <div class="memory-icon"><i class="fa-solid fa-calendar-days"></i></div>
+                    <h4>Primer Encuentro</h4>
+                    <p>12 de Marzo, 2021</p>
+                </div>
+                <div class="memory-card">
+                    <div class="memory-icon"><i class="fas fa-ring"></i></div>
+                    <h4>Compromiso</h4>
+                    <p>Nuestro futuro juntos</p>
+                </div>
+                <div class="memory-card">
+                    <div class="memory-icon"><i class="fa-solid fa-house-lock"></i></div>
+                    <h4>Nuestro Hogar</h4>
+                    <p>Construyendo sueños</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="footer-message">De Eli para Sayda, con todo mi amor</p>
+            <p class="eternal-love">Para toda la eternidad, mi princesa</p>
+            <div class="footer-hearts">
+                <i class="fas fa-heart"></i>
+                <i class="fas fa-heart"></i>
+                <i class="fas fa-heart"></i>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de promesa -->
+    <div class="message-reveal" id="revealMessage">
+        <div class="reveal-content">
+            <div class="modal-hearts"></div>
+            <h2>Mi Juramento Eterno</h2>
+            <div class="promise-text">
+                <p>
+                    <strong>Sayda Paz Campos</strong>, mi amada princesa,
+                </p>
+                <p>
+                    Prometo amarte en cada amanecer y en cada atardecer, en tus días de sol y en tus noches de lluvia. 
+                    Seré tu refugio cuando el mundo sea demasiado y tu cómplice en cada aventura.
+                </p>
+                <p>
+                    Prometo respetarte, admirarte y hacerte sentir como la reina que eres. 
+                    Admiro tu talento como lady barber y la pasión que pones en todo lo que haces.
+                </p>
+                <p>
+                    Cada día a tu lado es un regalo que atesoro con todo mi corazón. 
+                    Eres mi eterno amor, mi razón de ser, y prometo demostrártelo cada día de nuestra vida.
+                </p>
+                <p class="signature">
+                    Con todo mi amor,<br>
+                    <strong>Eli Sayes Castañeda Lopez</strong>
+                </p>
+            </div>
+            <button class="close-btn" id="closeBtn">
+                <i class="fas fa-heart"></i> Acepto tu amor eterno
+            </button>
+        </div>
+    </div>
+
+   <script src="./js/musicAPI.js"></script>
+    <script src="./js/script.js"></script>
+    <script src="./js/musicIntegration.js"></script>
+</body>
+</html>

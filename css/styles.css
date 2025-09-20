@@ -1,0 +1,957 @@
+/* 
+ * Romantic Website Styles
+ * Siguiendo principios SOLID y diseño responsivo
+ * Para Sayda & Eli - Amor Eterno
+ */
+
+/* Variables CSS para mantenimiento fácil (Open/Closed Principle) */
+:root {
+    --primary-color: #ff6b8b;
+    --secondary-color: #ffb6c1;
+    --accent-color: #ff8fab;
+    --dark-bg: #1a1a2e;
+    --light-bg: #16213e;
+    --text-light: #f0e6ef;
+    --text-secondary: #e0d6e8;
+    --border-color: rgba(255, 182, 193, 0.3);
+    --glass-bg: rgba(26, 26, 46, 0.8);
+    --gradient-primary: linear-gradient(45deg, var(--primary-color) 0%, var(--secondary-color) 50%, var(--accent-color) 100%);
+    --shadow-primary: 0 10px 30px rgba(255, 107, 139, 0.3);
+    --shadow-hover: 0 15px 35px rgba(255, 107, 139, 0.5);
+    --border-radius: 20px;
+    --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reset y configuración base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, var(--dark-bg) 0%, var(--light-bg) 50%, var(--dark-bg) 100%);
+    color: var(--text-light);
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Montserrat', sans-serif;
+    position: relative;
+    line-height: 1.6;
+}
+
+/* Fondo premium con efectos */
+.premium-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 10% 20%, rgba(255, 182, 193, 0.05) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(255, 192, 203, 0.05) 0%, transparent 20%),
+        linear-gradient(135deg, var(--dark-bg) 0%, var(--light-bg) 100%);
+    z-index: -2;
+}
+
+/* Animación de corazones */
+.hearts-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.heart-particle {
+    position: absolute;
+    color: var(--primary-color);
+    font-size: 20px;
+    opacity: 0;
+    animation: float 15s linear infinite;
+    user-select: none;
+}
+
+@keyframes float {
+    0% { 
+        transform: translateY(0) translateX(0) rotate(0deg); 
+        opacity: 0; 
+    }
+    10% { opacity: 0.8; }
+    90% { opacity: 0.6; }
+    100% { 
+        transform: translateY(-100vh) translateX(100px) rotate(360deg); 
+        opacity: 0; 
+    }
+}
+
+/* Contenedor principal */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem;
+    position: relative;
+    z-index: 10;
+}
+
+/* Header Section */
+.header {
+    text-align: center;
+    padding: 2rem 0;
+    position: relative;
+}
+
+.header-content {
+    position: relative;
+    z-index: 2;
+    padding: 3rem 2rem;
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-primary);
+    margin: 0 auto;
+    max-width: 800px;
+    transition: var(--transition);
+}
+
+.header-content:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.couple-names {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    margin-bottom: 1rem;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 20px rgba(255, 107, 139, 0.3);
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+.subtitle {
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    color: var(--secondary-color);
+    font-family: 'Dancing Script', cursive;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+.description {
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    max-width: 600px;
+    margin: 0 auto;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    font-weight: 300;
+}
+
+/* Contador de tiempo real */
+.real-time-counter {
+    background: var(--glass-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 3rem 2rem;
+    margin: 3rem auto;
+    max-width: 1000px;
+    text-align: center;
+    backdrop-filter: blur(15px);
+    box-shadow: var(--shadow-primary);
+    transition: var(--transition);
+}
+
+.real-time-counter:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+}
+
+.counter-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    margin-bottom: 2rem;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+}
+
+.time-display {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.time-item {
+    background: rgba(255, 107, 139, 0.1);
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+    padding: 1.5rem 1rem;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.time-item::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: var(--gradient-primary);
+    border-radius: 17px;
+    opacity: 0;
+    z-index: -1;
+    transition: var(--transition);
+}
+
+.time-item:hover::before {
+    opacity: 0.3;
+}
+
+.time-item:hover {
+    transform: translateY(-5px) scale(1.05);
+}
+
+.time-number {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    font-family: 'Dancing Script', cursive;
+    text-shadow: 0 2px 10px rgba(255, 107, 139, 0.3);
+}
+
+.time-label {
+    font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+    color: var(--text-secondary);
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.relationship-start {
+    font-size: clamp(1rem, 1.8vw, 1.3rem);
+    color: var(--secondary-color);
+    font-family: 'Dancing Script', cursive;
+    font-weight: 600;
+}
+
+/* Notificación de aniversario */
+.anniversary-notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--glass-bg);
+    border: 2px solid var(--primary-color);
+    border-radius: 15px;
+    padding: 1.5rem;
+    max-width: 350px;
+    backdrop-filter: blur(15px);
+    box-shadow: var(--shadow-primary);
+    transform: translateX(400px);
+    opacity: 0;
+    transition: var(--transition);
+    z-index: 1000;
+}
+
+.anniversary-notification.show {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.notification-content {
+    position: relative;
+}
+
+.notification-icon {
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.notification-close {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: var(--primary-color);
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    color: white;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.notification-close:hover {
+    background: var(--accent-color);
+    transform: scale(1.1);
+}
+
+/* Mensaje especial del día */
+.daily-message {
+    background: var(--glass-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 2.5rem;
+    margin: 3rem auto;
+    max-width: 800px;
+    text-align: center;
+    backdrop-filter: blur(15px);
+    box-shadow: var(--shadow-primary);
+    position: relative;
+    overflow: hidden;
+}
+
+.daily-message::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 182, 193, 0.1), transparent);
+    animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+.quote-icon {
+    font-size: 2rem;
+    color: var(--secondary-color);
+    margin-bottom: 1rem;
+}
+
+.message-text {
+    font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+    color: var(--text-light);
+    font-style: italic;
+    margin-bottom: 1.5rem;
+    line-height: 1.8;
+}
+
+.message-signature {
+    font-size: clamp(1rem, 1.8vw, 1.2rem);
+    color: var(--secondary-color);
+    font-family: 'Dancing Script', cursive;
+    font-weight: 600;
+}
+
+/* Sección de cualidades */
+.qualities-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin: 4rem 0;
+    padding: 0 1rem;
+}
+
+.quality-card {
+    background: rgba(38, 32, 72, 0.6);
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+    padding: 2rem;
+    text-align: center;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+}
+
+.quality-card::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: var(--gradient-primary);
+    z-index: -1;
+    border-radius: 17px;
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.quality-card:hover::before {
+    opacity: 0.3;
+}
+
+.quality-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: var(--shadow-hover);
+}
+
+.quality-icon {
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    margin-bottom: 1.5rem;
+    color: var(--accent-color);
+    background: rgba(255, 182, 193, 0.1);
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin: 0 auto 1.5rem;
+    transition: var(--transition);
+}
+
+.quality-card:hover .quality-icon {
+    transform: scale(1.2) rotate(10deg);
+    color: var(--primary-color);
+    box-shadow: 0 10px 20px rgba(255, 107, 139, 0.4);
+}
+
+.quality-card h3 {
+    font-size: clamp(1.5rem, 2.5vw, 1.8rem);
+    margin-bottom: 1rem;
+    color: var(--secondary-color);
+    font-family: 'Dancing Script', cursive;
+    font-weight: 700;
+}
+
+.quality-card p {
+    font-size: clamp(1rem, 1.5vw, 1.1rem);
+    line-height: 1.8;
+    color: var(--text-secondary);
+}
+
+/* Estadísticas de amor */
+.love-stats {
+    background: var(--glass-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 3rem 2rem;
+    margin: 4rem auto;
+    max-width: 1000px;
+    text-align: center;
+    backdrop-filter: blur(15px);
+    box-shadow: var(--shadow-primary);
+}
+
+.stats-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    margin-bottom: 2.5rem;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 2rem;
+}
+
+.stat-item {
+    background: rgba(255, 107, 139, 0.1);
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+    padding: 2rem 1rem;
+    transition: var(--transition);
+}
+
+.stat-item:hover {
+    transform: translateY(-5px) scale(1.05);
+    background: rgba(255, 107, 139, 0.15);
+}
+
+.stat-number {
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 0.8rem;
+    font-family: 'Dancing Script', cursive;
+    text-shadow: 0 2px 10px rgba(255, 107, 139, 0.3);
+}
+
+.stat-label {
+    font-size: clamp(0.9rem, 1.3vw, 1.1rem);
+    color: var(--text-secondary);
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Botón de sorpresa */
+.surprise-btn {
+    display: block;
+    margin: 4rem auto;
+    padding: clamp(1.2rem, 2.5vw, 1.8rem) clamp(3rem, 5vw, 5rem);
+    font-size: clamp(1.2rem, 2vw, 1.6rem);
+    background: var(--gradient-primary);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: var(--shadow-primary);
+    position: relative;
+    overflow: hidden;
+    font-weight: 600;
+    font-family: 'Montserrat', sans-serif;
+    max-width: 90%;
+}
+
+.surprise-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: var(--transition);
+}
+
+.surprise-btn:hover::before {
+    left: 100%;
+}
+
+.surprise-btn:hover {
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: var(--shadow-hover);
+}
+
+/* Galería de recuerdos */
+.memories-section {
+    margin: 4rem auto;
+    max-width: 1000px;
+    text-align: center;
+}
+
+.memories-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    margin-bottom: 3rem;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+}
+
+.memories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.memory-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+    padding: 2rem;
+    transition: var(--transition);
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-primary);
+}
+
+.memory-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-hover);
+}
+
+.memory-icon {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.memory-card h4 {
+    font-size: 1.4rem;
+    color: var(--secondary-color);
+    margin-bottom: 0.5rem;
+    font-family: 'Dancing Script', cursive;
+}
+
+.memory-card p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 3rem 0;
+    margin-top: 4rem;
+    border-top: 1px solid var(--border-color);
+    background: rgba(26, 26, 46, 0.5);
+}
+
+.footer-content {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.footer-message {
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+}
+
+.eternal-love {
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    color: var(--secondary-color);
+    font-family: 'Dancing Script', cursive;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+}
+
+.footer-hearts {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.footer-hearts i {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    animation: heartbeat 2s infinite;
+}
+
+.footer-hearts i:nth-child(2) {
+    animation-delay: 0.3s;
+}
+
+.footer-hearts i:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+@keyframes heartbeat {
+    0%, 50%, 100% { transform: scale(1); }
+    25%, 75% { transform: scale(1.2); }
+}
+
+/* Modal de promesa */
+.message-reveal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(26, 26, 46, 0.95);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: var(--transition);
+    padding: 1rem;
+    backdrop-filter: blur(5px);
+}
+
+.message-reveal.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.reveal-content {
+    background: var(--glass-bg);
+    padding: clamp(2rem, 4vw, 4rem);
+    border-radius: var(--border-radius);
+    max-width: 800px;
+    width: 100%;
+    text-align: center;
+    border: 2px solid var(--primary-color);
+    box-shadow: 0 0 50px rgba(255, 107, 139, 0.5);
+    position: relative;
+    transform: scale(0.8);
+    transition: var(--transition);
+    backdrop-filter: blur(15px);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.message-reveal.active .reveal-content {
+    transform: scale(1);
+}
+
+.modal-hearts {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    overflow: hidden;
+    border-radius: var(--border-radius);
+}
+
+.reveal-content h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+    margin-bottom: 2rem;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+}
+
+.promise-text {
+    text-align: left;
+    margin-bottom: 2rem;
+}
+
+.promise-text p {
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    color: var(--text-secondary);
+}
+
+.promise-text strong {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.signature {
+    text-align: center;
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    color: var(--secondary-color);
+    margin-top: 2rem;
+    font-weight: 700;
+}
+
+.close-btn {
+    background: var(--gradient-primary);
+    color: white;
+    border: none;
+    padding: clamp(1rem, 2vw, 1.3rem) clamp(2.5rem, 4vw, 3.5rem);
+    border-radius: 50px;
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition);
+    margin-top: 2rem;
+    box-shadow: var(--shadow-primary);
+}
+
+.close-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: var(--shadow-hover);
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-in {
+    animation: fadeIn 1.2s ease-out forwards;
+}
+
+@keyframes countUp {
+    from {
+        transform: scale(0.8);
+        opacity: 0.5;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.count-animation {
+    animation: countUp 0.6s ease-out;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .container {
+        padding: 0.8rem;
+    }
+    
+    .qualities-section {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+    }
+    
+    .time-display {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+    }
+    
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0.5rem;
+    }
+
+    .header-content {
+        padding: 2rem 1.5rem;
+    }
+
+    .qualities-section {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+    }
+
+    .time-display {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.8rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .memories-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .anniversary-notification {
+        top: 10px;
+        right: 10px;
+        left: 10px;
+        transform: translateY(-100px);
+        max-width: none;
+    }
+
+    .anniversary-notification.show {
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .header {
+        padding: 1rem 0;
+    }
+
+    .header-content {
+        padding: 1.5rem 1rem;
+    }
+
+    .real-time-counter,
+    .love-stats,
+    .daily-message {
+        padding: 2rem 1rem;
+    }
+
+    .quality-card {
+        padding: 1.5rem;
+    }
+
+    .time-display {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+    }
+
+    .time-item {
+        padding: 1rem;
+    }
+
+    .reveal-content {
+        padding: 1.5rem;
+        margin: 1rem;
+    }
+    
+    .promise-text {
+        text-align: center;
+    }
+}
+
+/* Estados de carga y transiciones */
+.loading {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.loaded {
+    opacity: 1;
+    pointer-events: all;
+    transition: opacity 0.5s ease;
+}
+
+/* Efectos especiales para fechas importantes */
+.special-day {
+    animation: specialGlow 2s infinite alternate;
+}
+
+@keyframes specialGlow {
+    from {
+        box-shadow: var(--shadow-primary);
+    }
+    to {
+        box-shadow: 0 0 30px rgba(255, 107, 139, 0.8), 
+                    0 0 60px rgba(255, 107, 139, 0.4);
+    }
+}
+
+/* Accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Modo alto contraste */
+@media (prefers-contrast: high) {
+    :root {
+        --primary-color: #ff1466;
+        --secondary-color: #ff69b4;
+        --text-light: #ffffff;
+        --border-color: rgba(255, 255, 255, 0.5);
+    }
+}
+
+/* Temas personalizados para fechas especiales */
+.valentine-theme {
+    --primary-color: #ff1466;
+    --secondary-color: #ff69b4;
+    --accent-color: #ff3388;
+}
+
+.anniversary-theme {
+    --primary-color: #ffd700;
+    --secondary-color: #ffed4a;
+    --accent-color: #f6e05e;
+}
+
+.birthday-theme {
+    --primary-color: #ff6b6b;
+    --secondary-color: #ff8e8e;
+    --accent-color: #ffa8a8;
+}
